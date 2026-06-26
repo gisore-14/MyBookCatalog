@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Warm Library Palette - Earthy Tones -->
+    <color name="walnut_brown">#3B1F0E</color>
+    <color name="warm_cream">#F5ECD7</color>
+    <color name="paper_cream">#FFF9E1</color>
+    <color name="amber_gold">#C8892A</color>
+    <color name="sage_green">#7A8C6E</color>
+
+    <color name="text_charcoal">#2D2D2D</color>
+    <color name="text_grey">#6D6D6D</color>
+    <color name="sidebar_bg">#EBE2CD</color>
+    <color name="divider">#D8CDB0</color>
+    <color name="hero_overlay">#663B1F0E</color>
+
+    <!-- Missing colors -->
+    <color name="background_cream">#F5ECD7</color>
+    <color name="primary_dark_amber">#A67122</color>
+</resources>
