@@ -4,353 +4,408 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/warm_cream">
+    android:background="@color/paper_cream">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/warm_cream"
+        android:background="@android:color/transparent"
         app:elevation="0dp">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_scrollFlags="scroll|exitUntilCollapsed">
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:titleEnabled="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- 1. Immersive Top Canvas (Hero & Identity) -->
+                <!-- 1. Large Book Cover -->
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="420dp"
-                    android:background="@color/paper_cream"
-                    android:padding="40dp">
+                    android:layout_height="480dp"
+                    android:background="@color/warm_cream"
+                    android:padding="32dp">
 
-                    <ImageView
-                        android:id="@+id/detailBookCover"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:scaleType="fitCenter"
-                        android:elevation="12dp"
-                        android:src="@drawable/ic_menu_book" />
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="24dp">
-
-                    <TextView
-                        android:id="@+id/detailBookTitle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="serif"
-                        android:textColor="@color/walnut_brown"
-                        android:textSize="30sp"
-                        android:textStyle="bold"
-                        tools:text="The Last Ember" />
-
-                    <TextView
-                        android:id="@+id/detailBookAuthor"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-light"
-                        android:textColor="@color/text_grey"
-                        android:textSize="18sp"
-                        tools:text="by Daniel Roth" />
-
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/genreChipGroup"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp" />
-
-                    <TextView
-                        android:id="@+id/detailBookIsbn"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_isbn_badge"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="4dp"
-                        android:textColor="@color/walnut_brown"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        tools:text="ISBN: 978-0143107491" />
-
-                    <!-- 2. Marketplace Commercial Info -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="24dp"
-                        android:background="@color/divider" />
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp">
-
-                        <TextView
-                            android:id="@+id/detailBookPrice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/amber_gold"
-                            android:textSize="26sp"
-                            android:textStyle="bold"
-                            tools:text="KSh 1,250" />
-
-                        <TextView
-                            android:id="@+id/detailBookStock"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:textColor="@color/sage_green"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            tools:text="● 12 units in stock" />
-                    </RelativeLayout>
-
-                    <!-- Seller Spotlight Card -->
                     <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        app:cardBackgroundColor="@color/paper_cream"
-                        app:cardCornerRadius="12dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="@color/divider"
-                        app:strokeWidth="1dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:padding="16dp">
-
-                            <ImageView
-                                android:layout_width="44dp"
-                                android:layout_height="44dp"
-                                android:src="@drawable/ic_menu_book"
-                                app:tint="@color/walnut_brown" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="16dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:id="@+id/detailBookSeller"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textColor="@color/walnut_brown"
-                                    android:textStyle="bold"
-                                    tools:text="Prestige Books Ke" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Official Vendor"
-                                    android:textSize="12sp"
-                                    android:textColor="@color/text_grey" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:id="@+id/btnVisitStore"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="VISIT STORE"
-                                android:textColor="@color/amber_gold"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="16dp"
+                        app:strokeWidth="0dp">
+                        <ImageView
+                            android:id="@+id/detailBookCover"
+                            android:layout_width="280dp"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_menu_book" />
                     </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin">
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="@color/walnut_brown" />
+            </androidx.appcompat.widget.Toolbar>
+
         </com.google.android.material.appbar.CollapsingToolbarLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@drawable/bg_detail_sheet"
+        android:layout_marginTop="-40dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp"
-            android:paddingBottom="120dp">
+            android:padding="24dp">
 
-            <!-- 3. Core Text Body & Community Features -->
+            <!-- 2. Basic Information -->
             <TextView
+                android:id="@+id/detailBookTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="serif"
-                android:text="About this book"
                 android:textColor="@color/walnut_brown"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textSize="26sp"
+                android:textStyle="bold"
+                tools:text="The Last Ember" />
 
+            <TextView
+                android:id="@+id/detailBookSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text_grey"
+                android:textSize="16sp"
+                android:visibility="gone"
+                tools:text="A Quest for Ancient Truths" />
+
+            <TextView
+                android:id="@+id/detailBookAuthor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/amber_gold"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="by Daniel Roth" />
+
+            <!-- 3. Ratings and Reviews Summary -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/tvAvgRating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⭐ 4.6/5"
+                    android:textColor="@color/text_charcoal"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvRatingCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textColor="@color/text_grey"
+                    android:textSize="12sp"
+                    tools:text="(1,240 ratings)" />
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="@color/divider" />
+                <TextView
+                    android:id="@+id/tvReviewCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/walnut_brown"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="85 reviews" />
+            </LinearLayout>
+
+            <!-- 5. Availability Banner -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/tvAvailabilityStatus"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Available"
+                        android:textColor="@color/sage_green"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvStockCopies"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_grey"
+                        android:textSize="14sp"
+                        tools:text="12 copies on shelf" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 4. Description -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="Description"
+                android:textColor="@color/walnut_brown"
+                android:textSize="18sp"
+                android:textStyle="bold" />
             <TextView
                 android:id="@+id/detailBookDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:lineSpacingExtra="6dp"
                 android:textColor="@color/text_charcoal"
-                android:textSize="16sp"
-                tools:text="A former archaeologist is pulled into a deadly conspiracy..." />
+                android:textSize="15sp"
+                tools:text="Book summary goes here..." />
 
-            <View
+            <TextView
+                android:id="@+id/labelLearningObjectives"
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="32dp"
-                android:background="@color/divider" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Learning Objectives"
+                android:textColor="@color/walnut_brown"
+                android:textStyle="bold"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/tvLearningObjectives"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_charcoal"
+                android:visibility="gone" />
 
+            <!-- 6. Detailed Information Grid -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="Book Details"
+                android:textColor="@color/walnut_brown"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp">
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:columnCount="2">
+
+                    <TextView android:text="ISBN" android:textColor="@color/text_grey" android:textSize="12sp" android:layout_columnWeight="1"/>
+                    <TextView android:id="@+id/tvDetailIsbn" android:textColor="@color/text_charcoal" android:layout_columnWeight="1" tools:text="978-0143107491"/>
+
+                    <TextView android:text="Publisher" android:textColor="@color/text_grey" android:textSize="12sp" android:layout_marginTop="12dp"/>
+                    <TextView android:id="@+id/tvDetailPublisher" android:textColor="@color/text_charcoal" android:layout_marginTop="12dp" tools:text="Penguin Books"/>
+
+                    <TextView android:text="Publish Date" android:textColor="@color/text_grey" android:textSize="12sp" android:layout_marginTop="12dp"/>
+                    <TextView android:id="@+id/tvDetailDate" android:textColor="@color/text_charcoal" android:layout_marginTop="12dp" tools:text="May 2021"/>
+
+                    <TextView android:text="Edition" android:textColor="@color/text_grey" android:textSize="12sp" android:layout_marginTop="12dp"/>
+                    <TextView android:id="@+id/tvDetailEdition" android:textColor="@color/text_charcoal" android:layout_marginTop="12dp" tools:text="1st Edition"/>
+
+                    <TextView android:text="Format" android:textColor="@color/text_grey" android:textSize="12sp" android:layout_marginTop="12dp"/>
+                    <TextView android:id="@+id/tvDetailFormat" android:textColor="@color/text_charcoal" android:layout_marginTop="12dp" tools:text="Paperback"/>
+
+                    <TextView android:text="File Size" android:textColor="@color/text_grey" android:textSize="12sp" android:layout_marginTop="12dp"/>
+                    <TextView android:id="@+id/tvDetailFileSize" android:textColor="@color/text_charcoal" android:layout_marginTop="12dp" tools:text="4.2 MB"/>
+
+                    <TextView android:text="Pages" android:textColor="@color/text_grey" android:textSize="12sp" android:layout_marginTop="12dp"/>
+                    <TextView android:id="@+id/tvDetailPages" android:textColor="@color/text_charcoal" android:layout_marginTop="12dp" tools:text="352"/>
+
+                    <TextView android:text="Language" android:textColor="@color/text_grey" android:textSize="12sp" android:layout_marginTop="12dp"/>
+                    <TextView android:id="@+id/tvDetailLanguage" android:textColor="@color/text_charcoal" android:layout_marginTop="12dp" tools:text="English"/>
+
+                    <TextView android:text="Shelf Location" android:textColor="@color/text_grey" android:textSize="12sp" android:layout_marginTop="12dp"/>
+                    <TextView android:id="@+id/tvShelfLocation" android:textColor="@color/text_charcoal" android:layout_marginTop="12dp" tools:text="A1-B2"/>
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 7. Categories & Tags -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/genreChipGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" />
+
+            <!-- Author Biography -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="About the Author"
+                android:textColor="@color/walnut_brown"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvAuthorBio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_charcoal"
+                android:lineSpacingExtra="4dp"
+                tools:text="Author biography..." />
+
+            <!-- 8. Related Books -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:text="Related Books"
+                android:textColor="@color/walnut_brown"
+                android:textStyle="bold"
+                android:textSize="18sp" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRelatedBooks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+            <!-- 3. Community Reviews Section -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="40dp"
                 android:gravity="center_vertical">
-
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:fontFamily="serif"
-                    android:text="Reviews &amp; Ratings"
+                    android:text="Reviews"
                     android:textColor="@color/walnut_brown"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvAverageRating"
+                    android:textStyle="bold"
+                    android:textSize="18sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnWriteReview"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/amber_gold"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="4.5 ★" />
+                    android:text="Write a Review"
+                    android:textColor="@color/amber_gold"/>
             </LinearLayout>
 
-            <!-- Review Compilation -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvReviews"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="8dp"
                 android:nestedScrollingEnabled="false" />
 
-            <!-- Review Entry Field -->
-            <com.google.android.material.card.MaterialCardView
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRateBook"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                app:cardBackgroundColor="@color/paper_cream"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp">
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:text="Rate this Book"
+                app:strokeColor="@color/amber_gold"
+                android:textColor="@color/amber_gold"
+                app:cornerRadius="8dp"/>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Share your thoughts"
-                        android:textColor="@color/walnut_brown"
-                        android:textStyle="bold" />
-
-                    <RatingBar
-                        android:id="@+id/reviewRatingBar"
-                        style="?android:attr/ratingBarStyleSmall"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:numStars="5"
-                        android:progressTint="@color/amber_gold" />
-
-                    <EditText
-                        android:id="@+id/etReviewComment"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="@null"
-                        android:hint="How was your reading experience?"
-                        android:textSize="14sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSubmitReview"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="end"
-                        android:text="POST REVIEW"
-                        android:textColor="@color/walnut_brown" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            <Space android:layout_width="match_parent" android:layout_height="120dp" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- 4. Sticky Bottom Action Controls -->
+    <!-- 9. User Actions (Bottom Sticky Bar) -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        app:cardBackgroundColor="@color/white"
         app:cardCornerRadius="0dp"
         app:cardElevation="24dp">
-
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
+            android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingHorizontal="20dp">
-
+            android:padding="16dp"
+            android:gravity="center">
             <ImageButton
                 android:id="@+id/btnWishlist"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_heart_outline"
                 app:tint="@color/walnut_brown" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAddToCart"
+                android:id="@+id/btnBorrow"
                 android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:layout_marginStart="16dp"
+                android:layout_height="56dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/walnut_brown"
-                android:text="ADD TO CART"
-                android:textColor="@color/warm_cream"
-                android:textStyle="bold"
-                app:cornerRadius="8dp" />
+                android:layout_marginStart="16dp"
+                android:text="BORROW BOOK"
+                app:cornerRadius="8dp"
+                app:backgroundTint="@color/walnut_brown"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnShare"
+                android:layout_width="48dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="16dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_share"
+                app:tint="@color/walnut_brown" />
+
+            <ImageButton
+                android:id="@+id/btnDownload"
+                android:layout_width="48dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/stat_sys_download"
+                app:tint="@color/walnut_brown" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/btnBack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:src="@drawable/ic_arrow_back"
-        app:backgroundTint="@color/white"
-        app:elevation="4dp"
-        app:fabSize="mini"
-        app:tint="@color/walnut_brown" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

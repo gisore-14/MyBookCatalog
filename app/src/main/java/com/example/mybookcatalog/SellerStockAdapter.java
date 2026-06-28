@@ -28,7 +28,6 @@ public class SellerStockAdapter extends RecyclerView.Adapter<SellerStockAdapter.
         Book book = bookList.get(position);
         holder.tvItemName.setText(book.getTitle());
         holder.tvQuantity.setText(book.getStock() + " Units");
-        holder.tvPrice.setText(book.getFormattedPrice());
     }
 
     @Override
@@ -37,13 +36,12 @@ public class SellerStockAdapter extends RecyclerView.Adapter<SellerStockAdapter.
     }
 
     static class StockViewHolder extends RecyclerView.ViewHolder {
-        TextView tvItemName, tvQuantity, tvPrice;
+        TextView tvItemName, tvQuantity;
 
         public StockViewHolder(@NonNull View itemView) {
             super(itemView);
             tvItemName = itemView.findViewById(R.id.tvStockItemName);
             tvQuantity = itemView.findViewById(R.id.tvStockQuantity);
-            tvPrice = itemView.findViewById(R.id.tvStockPrice);
         }
     }
 }

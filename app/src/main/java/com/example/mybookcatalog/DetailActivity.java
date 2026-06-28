@@ -2,10 +2,8 @@ package com.example.mybookcatalog;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -38,39 +36,72 @@ public class DetailActivity extends AppCompatActivity {
 
         setupViews();
         loadReviews();
+        loadRelatedBooks();
     }
 
     private void setupViews() {
         ImageView ivCover = findViewById(R.id.detailBookCover);
         TextView tvTitle = findViewById(R.id.detailBookTitle);
+        TextView tvSubtitle = findViewById(R.id.detailBookSubtitle);
         TextView tvAuthor = findViewById(R.id.detailBookAuthor);
-        ChipGroup cgGenres = findViewById(R.id.genreChipGroup);
-        TextView tvIsbn = findViewById(R.id.detailBookIsbn);
-        TextView tvPrice = findViewById(R.id.detailBookPrice);
-        TextView tvStock = findViewById(R.id.detailBookStock);
-        TextView tvSeller = findViewById(R.id.detailBookSeller);
+        TextView tvAvgRating = findViewById(R.id.tvAvgRating);
+        TextView tvRatingCount = findViewById(R.id.tvRatingCount);
+        TextView tvAvailability = findViewById(R.id.tvAvailabilityStatus);
+        TextView tvStock = findViewById(R.id.tvStockCopies);
         TextView tvDescription = findViewById(R.id.detailBookDescription);
-        TextView tvAvgRating = findViewById(R.id.tvAverageRating);
+        TextView tvLearning = findViewById(R.id.tvLearningObjectives);
+        TextView tvIsbn = findViewById(R.id.tvDetailIsbn);
+        TextView tvPublisher = findViewById(R.id.tvDetailPublisher);
+        TextView tvDate = findViewById(R.id.tvDetailDate);
+        TextView tvFormat = findViewById(R.id.tvDetailFormat);
+        TextView tvPages = findViewById(R.id.tvDetailPages);
+        TextView tvLanguage = findViewById(R.id.tvDetailLanguage);
+        TextView tvShelf = findViewById(R.id.tvShelfLocation);
+        TextView tvAuthorBio = findViewById(R.id.tvAuthorBio);
+        ChipGroup cgGenres = findViewById(R.id.genreChipGroup);
         
         RecyclerView rvReviews = findViewById(R.id.rvReviews);
-        RatingBar rbReviewInput = findViewById(R.id.reviewRatingBar);
-        EditText etReviewComment = findViewById(R.id.etReviewComment);
-        MaterialButton btnSubmitReview = findViewById(R.id.btnSubmitReview);
-        
         ImageButton btnWishlist = findViewById(R.id.btnWishlist);
-        MaterialButton btnAddToCart = findViewById(R.id.btnAddToCart);
-        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        MaterialButton btnBorrow = findViewById(R.id.btnBorrow);
 
-        // 1. Identity & Canvas
-        if (currentBook.getCoverImageUrl() != null && !currentBook.getCoverImageUrl().isEmpty()) {
-            Glide.with(this).load(currentBook.getCoverImageUrl()).into(ivCover);
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.btnShare).setOnClickListener(v -> Toast.makeText(this, "Sharing " + currentBook.getTitle(), Toast.LENGTH_SHORT).show());
+        findViewById(R.id.btnWriteReview).setOnClickListener(v -> Toast.makeText(this, "Opening Review Editor", Toast.LENGTH_SHORT).show());
+
+        // Bind Data
+        if (currentBook.getCoverImageResId() != 0) {
+            ivCover.setImageResource(currentBook.getCoverImageResId());
         } else {
-            ivCover.setImageResource(currentBook.getCoverImageResId() != 0 ? currentBook.getCoverImageResId() : R.drawable.ic_menu_book);
+            ivCover.setImageResource(R.drawable.ic_menu_book);
         }
 
         tvTitle.setText(currentBook.getTitle());
+        if (currentBook.getSubtitle() != null && !currentBook.getSubtitle().isEmpty()) {
+            tvSubtitle.setVisibility(View.VISIBLE);
+            tvSubtitle.setText(currentBook.getSubtitle());
+        }
         tvAuthor.setText("by " + currentBook.getAuthor());
+        tvAvgRating.setText(String.format("⭐ %.1f/5", currentBook.getAverageRating()));
+        tvRatingCount.setText("(" + currentBook.getRatingCount() + " ratings)");
+        tvAvailability.setText(currentBook.getAvailabilityStatus());
+        tvStock.setText(currentBook.getStock() + " copies available");
+        tvDescription.setText(currentBook.getDescription());
         
+        if (currentBook.getLearningObjectives() != null && !currentBook.getLearningObjectives().isEmpty()) {
+            findViewById(R.id.labelLearningObjectives).setVisibility(View.VISIBLE);
+            tvLearning.setVisibility(View.VISIBLE);
+            tvLearning.setText(currentBook.getLearningObjectives());
+        }
+
+        tvIsbn.setText(currentBook.getIsbn());
+        tvPublisher.setText(currentBook.getPublisher());
+        tvDate.setText(currentBook.getPublishDate());
+        tvFormat.setText(currentBook.getFormat());
+        tvPages.setText(String.valueOf(currentBook.getPages()));
+        tvLanguage.setText(currentBook.getLanguage());
+        tvShelf.setText(currentBook.getShelfLocation());
+        tvAuthorBio.setText(currentBook.getAuthorBio());
+
         for (String genre : currentBook.getGenres()) {
             Chip chip = new Chip(this);
             chip.setText(genre);
@@ -78,54 +109,22 @@ public class DetailActivity extends AppCompatActivity {
             chip.setTextColor(getResources().getColor(R.color.walnut_brown));
             cgGenres.addView(chip);
         }
-        
-        tvIsbn.setText("ISBN: " + currentBook.getIsbn());
 
-        // 2. Marketplace Info
-        tvPrice.setText(currentBook.getFormattedPrice());
-        tvStock.setText("● " + currentBook.getStock() + " units in stock");
-        tvSeller.setText(currentBook.getSellerName());
-        
-        findViewById(R.id.btnVisitStore).setOnClickListener(v -> 
-            Toast.makeText(this, "Visiting " + currentBook.getSellerName() + "'s Storefront", Toast.LENGTH_SHORT).show()
-        );
-
-        // 3. Description & Reviews
-        tvDescription.setText(currentBook.getDescription());
-        tvAvgRating.setText(String.format("%.1f ★", currentBook.getAverageRating()));
-
+        // Reviews
         rvReviews.setLayoutManager(new LinearLayoutManager(this));
         reviewAdapter = new ReviewAdapter(reviews);
         rvReviews.setAdapter(reviewAdapter);
 
-        btnSubmitReview.setOnClickListener(v -> {
-            String comment = etReviewComment.getText().toString();
-            float rating = rbReviewInput.getRating();
-            if (!comment.isEmpty()) {
-                Review newReview = new Review("r" + System.currentTimeMillis(), currentBook.getId(), "u1", "Verified Buyer", rating, comment, System.currentTimeMillis());
-                reviews.add(0, newReview);
-                reviewAdapter.notifyItemInserted(0);
-                etReviewComment.setText("");
-                rbReviewInput.setRating(0);
-                Toast.makeText(this, "Review submitted!", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        // 4. Sticky Bottom Actions
+        // Wishlist
         isWishlisted = WishlistManager.getInstance().isInWishlist(currentBook.getId());
         updateWishlistIcon(btnWishlist);
-
         btnWishlist.setOnClickListener(v -> {
             WishlistManager.getInstance().toggleWishlist(currentBook.getId());
             isWishlisted = !isWishlisted;
             updateWishlistIcon(btnWishlist);
-            Toast.makeText(this, isWishlisted ? "Added to Wishlist" : "Removed from Wishlist", Toast.LENGTH_SHORT).show();
         });
 
-        btnAddToCart.setOnClickListener(v -> {
-            CartManager.getInstance().addToCart(currentBook, 1);
-            Toast.makeText(this, "Added to Cart!", Toast.LENGTH_SHORT).show();
-        });
+        btnBorrow.setOnClickListener(v -> Toast.makeText(this, "Requesting to borrow " + currentBook.getTitle(), Toast.LENGTH_SHORT).show());
     }
 
     private void updateWishlistIcon(ImageButton btn) {
@@ -133,9 +132,17 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void loadReviews() {
-        // Dummy reviews
-        reviews.add(new Review("1", currentBook.getId(), "u2", "Alice M.", 5.0f, "Absolutely brilliant! The cover is even more beautiful in person.", System.currentTimeMillis()));
-        reviews.add(new Review("2", currentBook.getId(), "u3", "Kevin K.", 4.0f, "Great read. The seller delivered it in perfect condition.", System.currentTimeMillis()));
-        reviewAdapter.notifyDataSetChanged();
+        reviews.add(new Review("1", currentBook.getId(), "u1", "Sarah W.", 5.0f, "A must-read! Changed my perspective completely.", System.currentTimeMillis()));
+        reviews.add(new Review("2", currentBook.getId(), "u2", "John D.", 4.0f, "Very detailed and informative. Highly recommended for students.", System.currentTimeMillis()));
+    }
+
+    private void loadRelatedBooks() {
+        RecyclerView rvRelated = findViewById(R.id.rvRelatedBooks);
+        rvRelated.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        // Using a few dummy books for related section
+        List<Book> related = new ArrayList<>();
+        related.add(new Book("Quantum Physics", "Dr. Niels", R.drawable.naturaltechnology));
+        related.add(new Book("Modern Science", "Prof. Hawking", R.drawable.quantummirage));
+        rvRelated.setAdapter(new BookAdapter(related));
     }
 }

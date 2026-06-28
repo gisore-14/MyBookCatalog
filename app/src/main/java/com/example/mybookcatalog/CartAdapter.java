@@ -12,14 +12,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
-public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ItemViewHolder> {
 
-    private static final int TYPE_HEADER = 0;
-    private static final int TYPE_ITEM = 1;
-
-    private List<Object> items = new ArrayList<>();
+    private List<OrderItem> items = new ArrayList<>();
     private OnCartChangeListener listener;
 
     public interface OnCartChangeListener {
@@ -33,76 +29,26 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public void refreshData() {
         items.clear();
-        Map<String, List<OrderItem>> grouped = CartManager.getInstance().getGroupedCartItems();
-        for (Map.Entry<String, List<OrderItem>> entry : grouped.entrySet()) {
-            items.add(entry.getKey()); // Header (String)
-            items.addAll(entry.getValue()); // Items (OrderItem)
-        }
+        items.addAll(CartManager.getInstance().getCartItems());
         notifyDataSetChanged();
-    }
-
-    @Override
-    public int getItemViewType(int position) {
-        return items.get(position) instanceof String ? TYPE_HEADER : TYPE_ITEM;
     }
 
     @NonNull
     @Override
-    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        if (viewType == TYPE_HEADER) {
-            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_cart_seller_header, parent, false);
-            return new HeaderViewHolder(view);
-        } else {
-            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_cart_product, parent, false);
-            return new ItemViewHolder(view);
-        }
+    public ItemViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_cart_product, parent, false);
+        return new ItemViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        if (holder instanceof HeaderViewHolder) {
-            String sellerName = (String) items.get(position);
-            ((HeaderViewHolder) holder).bind(sellerName);
-        } else {
-            OrderItem orderItem = (OrderItem) items.get(position);
-            ((ItemViewHolder) holder).bind(orderItem);
-        }
+    public void onBindViewHolder(@NonNull ItemViewHolder holder, int position) {
+        OrderItem orderItem = items.get(position);
+        holder.bind(orderItem);
     }
 
     @Override
     public int getItemCount() {
         return items.size();
-    }
-
-    class HeaderViewHolder extends RecyclerView.ViewHolder {
-        TextView tvSellerName;
-        CheckBox cbSellerSelect;
-
-        public HeaderViewHolder(@NonNull View itemView) {
-            super(itemView);
-            tvSellerName = itemView.findViewById(R.id.tvSellerName);
-            cbSellerSelect = itemView.findViewById(R.id.cbSellerSelect);
-        }
-
-        void bind(String sellerName) {
-            tvSellerName.setText("Seller: " + sellerName);
-            
-            // Check if all items for this seller are selected
-            boolean allSelected = true;
-            for (OrderItem item : CartManager.getInstance().getCartItems()) {
-                if (item.getSellerName().equals(sellerName) && !item.isSelected()) {
-                    allSelected = false;
-                    break;
-                }
-            }
-            cbSellerSelect.setChecked(allSelected);
-
-            cbSellerSelect.setOnClickListener(v -> {
-                CartManager.getInstance().setSellerSelected(sellerName, cbSellerSelect.isChecked());
-                refreshData();
-                if (listener != null) listener.onCartChanged();
-            });
-        }
     }
 
     class ItemViewHolder extends RecyclerView.ViewHolder {
@@ -140,7 +86,6 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             cbProductSelect.setOnClickListener(v -> {
                 item.setSelected(cbProductSelect.isChecked());
                 if (listener != null) listener.onCartChanged();
-                refreshData(); // Re-render headers to update their checkbox state
             });
 
             btnPlus.setOnClickListener(v -> {

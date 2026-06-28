@@ -2,7 +2,7 @@ package com.example.mybookcatalog;
 
 public class User {
     public enum Role {
-        GUEST, BUYER, SELLER, ADMIN
+        GUEST, USER
     }
 
     private String username;

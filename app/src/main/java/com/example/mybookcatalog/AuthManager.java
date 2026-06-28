@@ -32,15 +32,7 @@ public class AuthManager {
         return currentUser.getRole() == User.Role.GUEST;
     }
 
-    public boolean isBuyer() {
-        return currentUser.getRole() == User.Role.BUYER;
-    }
-
-    public boolean isSeller() {
-        return currentUser.getRole() == User.Role.SELLER;
-    }
-
-    public boolean isAdmin() {
-        return currentUser.getRole() == User.Role.ADMIN;
+    public boolean isLoggedIn() {
+        return currentUser.getRole() == User.Role.USER;
     }
 }

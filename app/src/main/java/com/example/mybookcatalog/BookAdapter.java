@@ -31,17 +31,11 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
         Book book = bookList.get(position);
         holder.title.setText(book.getTitle());
         holder.author.setText(book.getAuthor());
-        holder.price.setText(book.getFormattedPrice());
         
-        if (book.getCoverImageUrl() != null && !book.getCoverImageUrl().isEmpty()) {
-            Glide.with(holder.itemView.getContext())
-                .load(book.getCoverImageUrl())
-                .placeholder(android.R.drawable.ic_menu_gallery)
-                .error(android.R.drawable.ic_menu_report_image)
-                .centerCrop()
-                .into(holder.cover);
+        if (book.getCoverImageResId() != 0) {
+            holder.cover.setImageResource(book.getCoverImageResId());
         } else {
-            holder.cover.setImageResource(book.getCoverImageResId() != 0 ? book.getCoverImageResId() : R.drawable.ic_menu_book);
+            holder.cover.setImageResource(R.drawable.ic_menu_book);
         }
 
         holder.itemView.setOnClickListener(v -> {
@@ -62,14 +56,13 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
     }
 
     static class BookViewHolder extends RecyclerView.ViewHolder {
-        TextView title, author, price;
+        TextView title, author;
         ImageView cover;
 
         public BookViewHolder(@NonNull View itemView) {
             super(itemView);
             title = itemView.findViewById(R.id.bookTitle);
             author = itemView.findViewById(R.id.bookAuthor);
-            price = itemView.findViewById(R.id.bookPrice);
             cover = itemView.findViewById(R.id.bookCover);
         }
     }

@@ -101,7 +101,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:background="@null"
-                    android:hint="Search your independent bookshop..."
+                    android:hint="Search catalog..."
                     android:imeOptions="actionSearch"
                     android:inputType="text"
                     android:paddingVertical="14dp"
@@ -124,128 +124,42 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Multi-Section Architecture: Sidebar + Right-Hand Canvas -->
             <LinearLayout
                 android:id="@+id/catalogLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="700dp"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
-                <!-- Management/Category Sidebar -->
                 <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/categoryRecyclerView"
-                    android:layout_width="100dp"
-                    android:layout_height="match_parent"
-                    android:background="@color/sidebar_bg"
-                    tools:listitem="@layout/item_category" />
-
-                <!-- Transformable Right-Hand Canvas -->
-                <FrameLayout
-                    android:id="@+id/mainContentFrame"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1">
-
-                    <!-- Shop Mode Grid -->
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recyclerView"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:clipToPadding="false"
-                        android:padding="8dp"
-                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                        app:spanCount="2"
-                        tools:listitem="@layout/item_book" />
-
-                    <!-- Operational Management Center / Profile View -->
-                    <include layout="@layout/layout_profile" />
-
-                    <TextView
-                        android:id="@+id/emptyView"
-                        android:layout_width="match_parent"
-                        android:layout_height="200dp"
-                        android:gravity="center"
-                        android:text="No Items"
-                        android:visibility="gone" />
-                </FrameLayout>
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/featuredTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="24dp"
-                android:fontFamily="serif"
-                android:text="Bestsellers Shelf"
-                android:textColor="@color/walnut_brown"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/bestsellerRecyclerView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                android:paddingStart="16dp"
-                android:clipToPadding="false"
-                tools:listitem="@layout/item_book" />
-
-            <LinearLayout
-                android:id="@+id/footerSection"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/walnut_brown"
-                android:orientation="vertical"
-                android:padding="40dp"
-                android:layout_marginTop="40dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="serif"
-                    android:text="Join our Literary Community"
-                    android:textColor="@color/warm_cream"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Sign up for our newsletter to receive curated lists and special offers."
-                    android:textColor="@color/warm_cream"
-                    android:textSize="14sp" />
-
-                <EditText
+                    android:id="@+id/rvCategorySections"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:backgroundTint="@color/amber_gold"
-                    android:hint="Email Address"
-                    android:textColor="@color/white"
-                    android:textColorHint="@color/divider" />
+                    android:nestedScrollingEnabled="false" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="16dp"
-                    android:text="SUBSCRIBE"
-                    android:textColor="@color/walnut_brown"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/amber_gold"
-                    app:cornerRadius="8dp" />
-
-                <TextView
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/searchResultRecyclerView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="40dp"
+                    android:visibility="gone"
+                    android:padding="8dp" />
+
+                <include layout="@layout/layout_profile" />
+
+                <TextView
+                    android:id="@+id/emptyView"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
                     android:gravity="center"
-                    android:text="© 2024 MyBookCatalog. Built for TVET CDACC."
-                    android:textColor="@color/divider"
-                    android:textSize="12sp" />
+                    android:padding="32dp"
+                    android:text="No Items"
+                    android:textSize="16sp"
+                    android:textColor="@color/text_grey"
+                    android:visibility="gone" />
             </LinearLayout>
+
+            <include
+                android:id="@+id/footerSection"
+                layout="@layout/layout_footer" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

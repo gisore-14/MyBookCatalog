@@ -8,15 +8,15 @@ public class Order {
     }
 
     private String orderId;
-    private String buyerId;
+    private String userId;
     private List<OrderItem> items;
     private String shippingAddress;
     private Status status;
     private double totalAmount;
 
-    public Order(String orderId, String buyerId, List<OrderItem> items, String shippingAddress, Status status, double totalAmount) {
+    public Order(String orderId, String userId, List<OrderItem> items, String shippingAddress, Status status, double totalAmount) {
         this.orderId = orderId;
-        this.buyerId = buyerId;
+        this.userId = userId;
         this.items = items;
         this.shippingAddress = shippingAddress;
         this.status = status;
@@ -24,7 +24,7 @@ public class Order {
     }
 
     public String getOrderId() { return orderId; }
-    public String getBuyerId() { return buyerId; }
+    public String getUserId() { return userId; }
     public List<OrderItem> getItems() { return items; }
     public String getShippingAddress() { return shippingAddress; }
     public Status getStatus() { return status; }

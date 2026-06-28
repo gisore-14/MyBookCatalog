@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Discover unique stories from independent sellers."
+            android:text="Explore our vast collection of books."
             android:textColor="@color/warm_cream"
             android:textSize="14sp" />
 

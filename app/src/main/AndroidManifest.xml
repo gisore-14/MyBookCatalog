@@ -22,11 +22,6 @@
             android:name=".DetailActivity"
             android:exported="false"
             android:theme="@style/Theme.MyBookCatalog" />
-        <activity
-            android:name=".CartActivity"
-            android:exported="false"
-            android:label="Checkout"
-            android:theme="@style/Theme.MyBookCatalog" />
     </application>
 
 </manifest>
